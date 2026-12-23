@@ -3,12 +3,93 @@
 <title>AI-Assisted Code Review | Taruni Adari</title>
 <meta name="description" content="A stateful LLM-assisted review interface that separates review feedback, revised code, and optimization suggestions for a human to evaluate.">
 <meta name="theme-color" content="#F5E9E2">
+<meta name="referrer" content="no-referrer">
 <meta property="og:title" content="AI-Assisted Code Review | Taruni Adari">
 <meta property="og:description" content="A stateful LLM-assisted review interface that separates review feedback, revised code, and optimization suggestions for a human to evaluate.">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('taruni-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
 <link rel="icon" href="portfolio-favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="portfolio-v2.css">
-<script src="portfolio-v2.js" defer></script><noscript><style>.nav-toggle,.theme-button,.filters{display:none!important}.nav-links{display:flex!important}</style></noscript></head><body><a class="skip-link" href="#main">Skip to content</a>
+<script src="portfolio-v2.js" defer></script>
+<script>
+(function(){
+  "use strict";
+  var endpoint = "https://taruni-adari.goatcounter.com/count";
+  var staticPath = "/Portfolio/case-ai-code-review.html";
+  var staticTitle = "AI-Assisted Code Review";
+  var permitted = window.location.hostname === "taruni1104.github.io" &&
+    window.location.pathname.startsWith("/Portfolio/") &&
+    navigator.globalPrivacyControl !== true && navigator.doNotTrack !== "1";
+  if (!permitted) return;
+
+  var referrer = "";
+  try {
+    var incoming = new URL(document.referrer);
+    var host = incoming.hostname;
+    if ((incoming.protocol === "https:" || incoming.protocol === "http:") &&
+        host !== window.location.hostname && host.indexOf(".") !== -1 &&
+        !/^[0-9.]+$/.test(host) && host.indexOf(":") === -1 &&
+        !/\.(local|internal|localhost)$/.test(host)) {
+      referrer = incoming.protocol + "//" + host;
+    }
+  } catch (_) {}
+  window.goatcounter = {
+    path: staticPath,
+    title: staticTitle,
+    referrer: referrer,
+    no_onload: true,
+    no_events: true
+  };
+
+  var sent = false;
+  function countVisible() {
+    if (sent || ("visibilityState" in document && document.visibilityState !== "visible")) return;
+    sent = true;
+    document.removeEventListener("visibilitychange", countVisible);
+    try {
+      var provider = window.goatcounter;
+      if (typeof provider.filter !== "function" || typeof provider.get_data !== "function" ||
+          provider.filter()) return;
+      // Provider code derives q=location.search. Never transmit its returned
+      // object; copy only documented, allowlisted values into the pixel URL.
+      var providerData = provider.get_data({path: staticPath, title: staticTitle, referrer: referrer});
+      var beacon = new URL(endpoint);
+      beacon.searchParams.set("p", staticPath);
+      beacon.searchParams.set("t", staticTitle);
+      if (referrer) beacon.searchParams.set("r", referrer);
+      if (Number.isFinite(providerData.s) && providerData.s > 0 && providerData.s <= 20000)
+        beacon.searchParams.set("s", String(Math.round(providerData.s)));
+      if (Number.isInteger(providerData.b) && providerData.b >= 150 && providerData.b <= 999)
+        beacon.searchParams.set("b", String(providerData.b));
+      beacon.searchParams.set("rnd", Math.random().toString(36).slice(2,7));
+      // Use the documented browser GET tracking-pixel endpoint. No retry or
+      // alternative transport if a visitor's browser blocks analytics.
+      fetch(beacon.href, {
+        method: "GET",
+        mode: "no-cors",
+        credentials: "omit",
+        keepalive: true,
+        referrerPolicy: "no-referrer"
+      }).catch(function(){});
+    } catch (_) {}
+  }
+  function whenReady(){
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", whenReady, {once: true});
+      return;
+    }
+    document.addEventListener("visibilitychange", countVisible);
+    countVisible();
+  }
+  var tracker = document.createElement("script");
+  tracker.setAttribute("data-goatcounter", endpoint);
+  tracker.async = true;
+  tracker.src = "https://gc.zgo.at/count.js";
+  tracker.referrerPolicy = "no-referrer";
+  tracker.addEventListener("load", whenReady, {once: true});
+  document.head.appendChild(tracker);
+})();
+</script>
+<noscript><style>.nav-toggle,.theme-button,.filters{display:none!important}.nav-links{display:flex!important}</style></noscript></head><body><a class="skip-link" href="#main">Skip to content</a>
 <header><div class="wrap nav">
 <a class="brand" href="index.html#home" aria-label="Taruni Adari home"><span class="monogram" aria-hidden="true">TA</span>Taruni Adari</a>
 <nav class="nav-links" data-nav id="main-navigation" aria-label="Main navigation">

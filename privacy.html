@@ -3,12 +3,93 @@
 <title>Privacy | Taruni Adari</title>
 <meta name="description" content="Privacy information for the developer portfolio.">
 <meta name="theme-color" content="#F5E9E2">
+<meta name="referrer" content="no-referrer">
 <meta property="og:title" content="Privacy | Taruni Adari">
 <meta property="og:description" content="Privacy information for the developer portfolio.">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('taruni-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
 <link rel="icon" href="portfolio-favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="portfolio-v2.css">
-<script src="portfolio-v2.js" defer></script><noscript><style>.nav-toggle,.theme-button,.filters{display:none!important}.nav-links{display:flex!important}</style></noscript></head><body><a class="skip-link" href="#main">Skip to content</a>
+<script src="portfolio-v2.js" defer></script>
+<script>
+(function(){
+  "use strict";
+  var endpoint = "https://taruni-adari.goatcounter.com/count";
+  var staticPath = "/Portfolio/privacy.html";
+  var staticTitle = "Privacy";
+  var permitted = window.location.hostname === "taruni1104.github.io" &&
+    window.location.pathname.startsWith("/Portfolio/") &&
+    navigator.globalPrivacyControl !== true && navigator.doNotTrack !== "1";
+  if (!permitted) return;
+
+  var referrer = "";
+  try {
+    var incoming = new URL(document.referrer);
+    var host = incoming.hostname;
+    if ((incoming.protocol === "https:" || incoming.protocol === "http:") &&
+        host !== window.location.hostname && host.indexOf(".") !== -1 &&
+        !/^[0-9.]+$/.test(host) && host.indexOf(":") === -1 &&
+        !/\.(local|internal|localhost)$/.test(host)) {
+      referrer = incoming.protocol + "//" + host;
+    }
+  } catch (_) {}
+  window.goatcounter = {
+    path: staticPath,
+    title: staticTitle,
+    referrer: referrer,
+    no_onload: true,
+    no_events: true
+  };
+
+  var sent = false;
+  function countVisible() {
+    if (sent || ("visibilityState" in document && document.visibilityState !== "visible")) return;
+    sent = true;
+    document.removeEventListener("visibilitychange", countVisible);
+    try {
+      var provider = window.goatcounter;
+      if (typeof provider.filter !== "function" || typeof provider.get_data !== "function" ||
+          provider.filter()) return;
+      // Provider code derives q=location.search. Never transmit its returned
+      // object; copy only documented, allowlisted values into the pixel URL.
+      var providerData = provider.get_data({path: staticPath, title: staticTitle, referrer: referrer});
+      var beacon = new URL(endpoint);
+      beacon.searchParams.set("p", staticPath);
+      beacon.searchParams.set("t", staticTitle);
+      if (referrer) beacon.searchParams.set("r", referrer);
+      if (Number.isFinite(providerData.s) && providerData.s > 0 && providerData.s <= 20000)
+        beacon.searchParams.set("s", String(Math.round(providerData.s)));
+      if (Number.isInteger(providerData.b) && providerData.b >= 150 && providerData.b <= 999)
+        beacon.searchParams.set("b", String(providerData.b));
+      beacon.searchParams.set("rnd", Math.random().toString(36).slice(2,7));
+      // Use the documented browser GET tracking-pixel endpoint. No retry or
+      // alternative transport if a visitor's browser blocks analytics.
+      fetch(beacon.href, {
+        method: "GET",
+        mode: "no-cors",
+        credentials: "omit",
+        keepalive: true,
+        referrerPolicy: "no-referrer"
+      }).catch(function(){});
+    } catch (_) {}
+  }
+  function whenReady(){
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", whenReady, {once: true});
+      return;
+    }
+    document.addEventListener("visibilitychange", countVisible);
+    countVisible();
+  }
+  var tracker = document.createElement("script");
+  tracker.setAttribute("data-goatcounter", endpoint);
+  tracker.async = true;
+  tracker.src = "https://gc.zgo.at/count.js";
+  tracker.referrerPolicy = "no-referrer";
+  tracker.addEventListener("load", whenReady, {once: true});
+  document.head.appendChild(tracker);
+})();
+</script>
+<noscript><style>.nav-toggle,.theme-button,.filters{display:none!important}.nav-links{display:flex!important}</style></noscript></head><body><a class="skip-link" href="#main">Skip to content</a>
 <header><div class="wrap nav">
 <a class="brand" href="index.html#home" aria-label="Taruni Adari home"><span class="monogram" aria-hidden="true">TA</span>Taruni Adari</a>
 <nav class="nav-links" data-nav id="main-navigation" aria-label="Main navigation">
@@ -17,6 +98,6 @@
 <button class="nav-toggle" data-nav-toggle type="button" aria-controls="main-navigation" aria-expanded="false">Menu</button></div></div></header>
 <main id="main" class="wrap"><section class="case-intro"><span class="eyebrow">Portfolio privacy</span><h1>Privacy by design.</h1><p class="lede">This static portfolio is intended to share professional information and public project evidence.</p></section><div class="case-body">
 <section class="case-section wide"><h2>Theme preference</h2><p>Your dark or light theme choice is stored locally in your browser as a simple preference. No identifying information is stored by this feature.</p></section>
-<section class="case-section wide"><h2>Analytics</h2><p>This release contains no third-party visitor analytics scripts and does not collect visitor names, emails, or identifiers through the portfolio itself. GitHub Pages, the hosting provider, may process standard request information under its <a class="text-link" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">privacy statement</a>.</p></section>
+<section class="case-section wide"><h2>Analytics</h2><p>This site uses <a class="text-link" href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter</a> for aggregate visits, page trends and broad referral-source statistics. Each visit sends a fixed portfolio page path and, if available, only the external referring website's origin; URL query strings, fragments, referral paths and credentials are not sent by this integration. The service may derive general device, browser, screen and country statistics from network requests. It does not set analytics cookies or persist visitor identifiers; short-lived session information is processed in memory for visit deduplication. An explicitly chosen local opt-out preference is not a tracker identifier. Individual-pageview collection is disabled. You can prevent analytics by blocking the GoatCounter script, enabling browser privacy signals such as Global Privacy Control or Do Not Track, or disabling JavaScript. GitHub Pages, the hosting provider, may process standard request information under its <a class="text-link" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">privacy statement</a>.</p></section>
 <section class="case-section wide"><h2>External links</h2><p>Links to GitHub repositories, LinkedIn, an issuer verification portal or your email application are provided for convenience. Those services have their own privacy policies. Emailing me is optional.</p></section>
 <section class="case-section wide"><h2>Professional evidence</h2><p>Certificate images share professional credentials only. Private student identifiers and QR codes have been omitted from the public internship copies.</p></section></div><a class="btn primary" href="index.html">Return to portfolio</a><div style="height:40px"></div></main><footer class="wrap"><span>© 2026 Taruni Adari · Designed for accessible, intentional browsing.</span><span><a href="privacy.html">Privacy</a> · <a href="index.html#home">Back to top ↑</a></span></footer></body></html>
