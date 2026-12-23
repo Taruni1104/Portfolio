@@ -1,17 +1,7 @@
 # Taruni Adari | Developer Portfolio
 
-A responsive, one-page professional portfolio for recruiters. It presents current junior software development experience, selected public projects, a filterable project grid, technical skills, education, certifications, and contact links.
+Static case-study portfolio with persistent dark/light appearance, accessible navigation, project filters, verified screenshot galleries, and public professional certificate cards.
 
-## View locally
-Open index.html in a browser, with the existing assets/profile_pic.png file in place. No build step, package manager, or third-party JavaScript is required.
+Project homepage: https://taruni1104.github.io/Portfolio/
 
-## Hosting
-This repository's GitHub Pages project address is https://taruni1104.github.io/Portfolio/. Publish the updated index.html in the existing deployment branch; confirm the Pages site loads the refreshed version after deployment.
-
-## Project content
-- SacredMiles: full-stack React/Flask prototype.
-- RAG Assistant and AI-Assisted Code Review: AI learning projects.
-- Multi-source web scraper: Python practice project with validation and tests.
-- Emotional Assistant: ongoing work, public source not yet published.
-
-Accessibility features include semantic headings, keyboard-visible focus, accessible filter buttons, reduced-motion support, mobile layouts, and a print layout.
+This release uses a flattened folder layout so GitHub's multi-file browser uploader can publish all website files at the repository root in one batch. Keep the filename index.html as the site entry point. The separate organized source package includes editable project and credential data, build scripts, validation tests and the optional privacy-first analytics setup plan. No third-party analytics is configured in this release.
